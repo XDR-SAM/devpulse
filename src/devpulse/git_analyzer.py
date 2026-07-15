@@ -101,5 +101,22 @@ class GitAnalyzer:
         return commits
 
     def get_changed_files_since(self, since: datetime) -> list[str]:
-        raw = self._run(["diff", "--name-only", f"--since={since.isoformat()}"])
-        return [line.strip() for line in raw.splitlines() if line.strip()]
+        raw = self._run(
+            [
+                "log",
+                "--name-only",
+                "--pretty=format:",
+                f"--since={since.isoformat()}",
+                "--no-merges",
+            ]
+        )
+        seen: set[str] = set()
+        files: list[str] = []
+        for line in raw.splitlines():
+            name = line.strip()
+            if not name:
+                continue
+            if name not in seen:
+                seen.add(name)
+                files.append(name)
+        return files
