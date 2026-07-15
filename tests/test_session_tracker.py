@@ -24,10 +24,11 @@ def _make_commit(dt: datetime) -> Commit:
 def test_track_returns_summary() -> None:
     base = datetime(2025, 1, 1, 10, 0)
     commits = [_make_commit(base), _make_commit(base + timedelta(minutes=30))]
-    tracker = SessionTracker(threshold_minutes=120)
+    tracker = SessionTracker(session_threshold_minutes=120)
     result = tracker.track(commits)
-    assert len(result) == 1
-    assert result[0].commit_count == 2
+    assert result["total_sessions"] == 1
+    assert result["sessions"][0]["commit_count"] == 2
+    assert result["average_session_duration_minutes"] == 30.0
 
 
 def test_track_splits_sessions() -> None:
@@ -37,8 +38,9 @@ def test_track_splits_sessions() -> None:
         _make_commit(base + timedelta(minutes=30)),
         _make_commit(base + timedelta(hours=3)),
     ]
-    tracker = SessionTracker(threshold_minutes=60)
+    tracker = SessionTracker(session_threshold_minutes=60)
     result = tracker.track(commits)
-    assert len(result) == 2
-    assert result[0].commit_count == 2
-    assert result[1].commit_count == 1
+    assert result["total_sessions"] == 2
+    assert result["sessions"][0]["commit_count"] == 2
+    assert result["sessions"][1]["commit_count"] == 1
+    assert result["average_session_duration_minutes"] >= 0

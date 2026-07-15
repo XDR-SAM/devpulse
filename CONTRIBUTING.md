@@ -21,9 +21,10 @@ pytest
 ## Code Quality
 
 ```bash
-make lint    # ruff check
-make format  # ruff format
-make check   # ruff + mypy + pytest
+make lint      # ruff check
+make format    # ruff format
+make typecheck # mypy
+make test      # pytest
 ```
 
 ## Commit Guidelines
