@@ -1,7 +1,7 @@
 """Tests for models."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from devpulse.models import Commit, Metrics, Session
 

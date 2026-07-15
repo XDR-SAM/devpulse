@@ -32,17 +32,26 @@ class GitAnalyzer:
         return result.stdout
 
     def get_commits(self, max_count: int = 1000) -> list[Commit]:
-        """Return commit history with change statistics."""
+        """Return commit history with change statistics.
+
+        Returns an empty list if the repository has no commits.
+        """
         fmt = "%H%n%an%n%ae%n%aI%n%s"
-        raw = self._run(
-            [
-                "log",
-                f"--pretty=format:{fmt}",
-                f"-n{max_count}",
-                "--numstat",
-                "--no-merges",
-            ]
-        )
+        try:
+            raw = self._run(
+                [
+                    "log",
+                    f"--pretty=format:{fmt}",
+                    f"-n{max_count}",
+                    "--numstat",
+                    "--no-merges",
+                ]
+            )
+        except GitAnalyzerError as exc:
+            err = str(exc)
+            if "does not have any commits yet" in err:
+                return []
+            raise
 
         commits: list[Commit] = []
         lines = raw.splitlines()
