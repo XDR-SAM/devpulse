@@ -10,7 +10,13 @@ from devpulse.models import Metrics
 
 
 def test_to_json(tmp_path: Path) -> None:
-    m = Metrics(total_commits=1, total_sessions=1, total_insertions=10, total_deletions=5, commits_per_day=[("2025-01-01", 1)])
+    m = Metrics(
+        total_commits=1,
+        total_sessions=1,
+        total_insertions=10,
+        total_deletions=5,
+        commits_per_day=[("2025-01-01", 1)],
+    )
     out = tmp_path / "o.json"
     to_json(m, out)
     data = json.loads(out.read_text())

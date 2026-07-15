@@ -44,7 +44,9 @@ def analyze(ctx: click.Context) -> None:
 
 
 @cli.command("export")
-@click.option("--format", type=click.Choice(["json", "csv", "html"], case_sensitive=False), default="json")
+@click.option(
+    "--format", type=click.Choice(["json", "csv", "html"], case_sensitive=False), default="json"
+)
 @click.option("--output", type=click.Path(path_type=Path), default=None)
 @click.pass_context
 def export(ctx: click.Context, format: str, output: Path | None) -> None:
@@ -62,12 +64,15 @@ def export(ctx: click.Context, format: str, output: Path | None) -> None:
 
     if format == "json":
         from .exporters import to_json
+
         to_json(metrics, output)
     elif format == "csv":
         from .exporters import to_csv
+
         to_csv(metrics, output)
     else:
         from .exporters import to_html
+
         to_html(metrics, output)
 
     click.echo(f"Exported to {output}")
@@ -87,7 +92,9 @@ def sessions(ctx: click.Context) -> None:
     for i, session in enumerate(metrics.sessions, 1):
         commit_count = session.commit_count
         duration = session.duration_minutes
-        click.echo(f"Session {i}: {session.start} -> {session.end} ({duration}m, {commit_count} commits)")
+        click.echo(
+            f"Session {i}: {session.start} -> {session.end} ({duration}m, {commit_count} commits)"
+        )
 
 
 def main() -> None:

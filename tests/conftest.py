@@ -15,8 +15,15 @@ from devpulse.models import Commit
 def _init_repo(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "init"], cwd=path, check=True, capture_output=True)
-    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=path, check=True, capture_output=True)
-    subprocess.run(["git", "config", "user.name", "Test"], cwd=path, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.com"],
+        cwd=path,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "Test"], cwd=path, check=True, capture_output=True
+    )
 
 
 def _write_file(path: Path, name: str, content: str = "hello") -> None:
@@ -59,6 +66,24 @@ def populated_repo(tmp_repo: Path) -> Path:
 @pytest.fixture()
 def sample_commits() -> list[Commit]:
     return [
-        Commit(hash="a" * 40, author="Alice", email="a@e.com", date=datetime(2025, 1, 1), message="m1", files_changed=1, insertions=10, deletions=2),
-        Commit(hash="b" * 40, author="Alice", email="a@e.com", date=datetime(2025, 1, 2), message="m2", files_changed=2, insertions=5, deletions=1),
+        Commit(
+            hash="a" * 40,
+            author="Alice",
+            email="a@e.com",
+            date=datetime(2025, 1, 1),
+            message="m1",
+            files_changed=1,
+            insertions=10,
+            deletions=2,
+        ),
+        Commit(
+            hash="b" * 40,
+            author="Alice",
+            email="a@e.com",
+            date=datetime(2025, 1, 2),
+            message="m2",
+            files_changed=2,
+            insertions=5,
+            deletions=1,
+        ),
     ]

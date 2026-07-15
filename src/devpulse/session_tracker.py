@@ -55,9 +55,7 @@ class SessionTracker:
         """Return a plain summary dict for commits/sessions analysis."""
         sessions = self._build_sessions(commits)
         avg_duration = (
-            sum(s.duration_minutes for s in sessions) / len(sessions)
-            if sessions
-            else 0.0
+            sum(s.duration_minutes for s in sessions) / len(sessions) if sessions else 0.0
         )
         return {
             "total_sessions": len(sessions),
